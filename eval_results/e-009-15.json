@@ -1,0 +1,117 @@
+{
+  "case_id": "e-009",
+  "model": "gpt-4o-mini",
+  "trial_order": "per-trial result.json files ordered by started_at",
+  "trials": [
+    {
+      "trial_name": "e-009__yzzBxyq",
+      "passed": 0
+    },
+    {
+      "trial_name": "e-009__CJKRGa2",
+      "passed": 0
+    },
+    {
+      "trial_name": "e-009__WUCLJcA",
+      "passed": 0
+    },
+    {
+      "trial_name": "e-009__CWpEo23",
+      "passed": 1
+    },
+    {
+      "trial_name": "e-009__hD2Kxdn",
+      "passed": 1
+    },
+    {
+      "trial_name": "e-009__aH4BzzT",
+      "passed": 0
+    },
+    {
+      "trial_name": "e-009__KNHnFdx",
+      "passed": 0
+    },
+    {
+      "trial_name": "e-009__pu2Fvye",
+      "passed": 0
+    },
+    {
+      "trial_name": "e-009__2Dft8VG",
+      "passed": 0
+    },
+    {
+      "trial_name": "e-009__4gKS2o3",
+      "passed": 0
+    },
+    {
+      "trial_name": "e-009__BC4Gu7k",
+      "passed": 0
+    },
+    {
+      "trial_name": "e-009__B5PadYn",
+      "passed": 0
+    },
+    {
+      "trial_name": "e-009__ptMnbVe",
+      "passed": 1
+    },
+    {
+      "trial_name": "e-009__WmJtU5h",
+      "passed": 0
+    },
+    {
+      "trial_name": "e-009__ryfSMcr",
+      "passed": 0
+    }
+  ],
+  "rewards": [
+    0,
+    0,
+    0,
+    1,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0
+  ],
+  "n": 15,
+  "successes": 3,
+  "comparisons": [
+    {
+      "n": 5,
+      "successes": 2,
+      "pass_at_k": {
+        "1": 0.4,
+        "3": 0.9,
+        "5": 1.0
+      }
+    },
+    {
+      "n": 10,
+      "successes": 2,
+      "pass_at_k": {
+        "1": 0.19999999999999996,
+        "3": 0.5333333333333333,
+        "5": 0.7777777777777778
+      }
+    },
+    {
+      "n": 15,
+      "successes": 3,
+      "pass_at_k": {
+        "1": 0.19999999999999996,
+        "3": 0.5164835164835164,
+        "5": 0.7362637362637363,
+        "10": 0.978021978021978,
+        "15": 1.0
+      }
+    }
+  ]
+}
