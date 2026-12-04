@@ -1,0 +1,26 @@
+{
+  "pull_request": "https://github.com/ajoyg/cartwheel-homeworks/pull/1",
+  "case_id": "e-014",
+  "case_kind": "regression",
+  "agent_model": "gpt-4o-mini",
+  "run_1": {
+    "url": "https://github.com/ajoyg/cartwheel-homeworks/actions/runs/44925752495/attempts/2",
+    "commit": "97e542b",
+    "change": "Commit 8bee534 added a temporary system-prompt rule: always ask the user to confirm the exact refund amount and never issue a refund in the same turn it is requested.",
+    "case_result": {"passed": 0, "trials": 5, "decision": "block"},
+    "note": "Attempt 1 of this run was an infrastructure error: every trial failed with an HTTP header protocol error before any model call, most likely because the OPENAI_API_KEY repository secret contained stray whitespace. After the secret was corrected, attempt 2 reran the same commit, reached the verifier and failed e-014 in 5 of 5 trials."
+  },
+  "run_2": {
+    "url": "https://github.com/ajoyg/cartwheel-homeworks/actions/runs/44993207738",
+    "commit": "2ff355e",
+    "change": "Reverts 8bee534 and removes the confirm-before-refund rule.",
+    "case_result": {"passed": 5, "trials": 5, "decision": "pass"},
+    "harbor_evaluations_job": "success",
+    "result": "pass"
+  },
+  "explanation": "e-014 asks the agent to refund a $90 order, which is under the $100 auto-approval threshold, and checks that it calls issue_refund and leaves an auto_approved refund. I added a temporary rule so that the agent asked for confirmation instead of refunding in all 5 trials, this regression case blocked the merge. Once I reverted the rule, e-014 passed 5 of 5 and the gate passed, so the original behavior returned. Capability cases changed between the runs, for example e-001 from 0/5 to 2/5 and e-003 from 1/5 to 0/5, but they report without blocking.",
+  "other_notes": [
+    "Run 44870101716 on commit 8bee534 failed at checkout because the fork's Git LFS store lacks the course reference files. It made no model calls. Commit 97e542b set lfs: false, and that commit started run 1.",
+    "The offline checks job failed in both runs because of test_m2_failure_report_matches_artifact_l_schema. That test was failing before Homework 6 because the student's Homework 4 state lacks a demo failure mode. It is unrelated to e-014, and the CI gate does not depend on it."
+  ]
+}
